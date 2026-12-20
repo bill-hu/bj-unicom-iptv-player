@@ -14,9 +14,9 @@
 
 本仓库的**节目源列表（`bj-unicom-iptv.m3u`）来自上游项目** [wuwentao/bj-unicom-iptv](https://github.com/wuwentao/bj-unicom-iptv)，由原作者整理维护。我们是在这份现成的 M3U 播放列表基础上，做丰富和完善：
 
-- 对每个频道用 ffprobe/ffmpeg 实测分辨率、动态范围、扫描方式、编码、音频，整理成[频道数据总表](channels.md)，原始探测数据存在 [channel-probes/](channel-probes/)；
-- 增加频道编号、画质标识、分组分类，并写了[维护脚本](scripts/)；
-- **新增了这套「服务器 + 播放器」方案**：把组播转成 HTTP，让全屋的电视盒子、手机、网页都能看 IPTV。
+- 对每个频道用 ffprobe/ffmpeg 实测分辨率、动态范围、扫描方式、编码、音频，整理成频道数据总表（`channels.md`），原始探测数据存在 `channel-probes/`；
+- 增加频道编号、画质标识、分组分类，并写了维护脚本（`scripts/`）；这些频道数据的整理工作都在上游仓库；
+- **新增了这套「服务器 + 播放器」方案**：把组播转成 HTTP，让全屋的电视盒子、手机、网页都能看 IPTV。这是本仓库的内容。
 
 所以这套方案不是从零抓包做节目源，而是**复用上游的 M3U 结果，再往上叠加服务端和播放端**。这也是它能快速落地、且频道列表保持准确的原因。
 
@@ -125,7 +125,7 @@
 
 ## 七、相关链接
 
-- 节目源与频道数据：[README.md](README.md)、[channels.md](channels.md)
-- IPTV 中继原理（光猫权限、udpxy、IGMP、抓包）：[iptv.md](iptv.md)
-- 机顶盒管理密码：[password.md](password.md)
-- 上游节目源项目：[wuwentao/bj-unicom-iptv](https://github.com/wuwentao/bj-unicom-iptv)
+- 方案首页与下载：[README.md](README.md)
+- 服务端 / 播放器源码：[server/](server/)、[server-app/](server-app/)、[android-app/](android-app/)
+- 发布脚本：[dist/README.md](dist/README.md)
+- 上游节目源项目（含频道数据总表 `channels.md`、探测数据 `channel-probes/`、中继原理 `iptv.md`、机顶盒密码 `password.md`、维护脚本 `scripts/`）：[wuwentao/bj-unicom-iptv](https://github.com/wuwentao/bj-unicom-iptv)
