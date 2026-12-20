@@ -1,0 +1,32 @@
+# 构建产物 / 缓存（体积大、可重新生成，不入库）
+.build/
+.gradle/
+build/
+**/build/
+**/.gradle/
+local.properties
+captures/
+*.iml
+.idea/
+*.pyc
+__pycache__/
+
+# 二进制产物（通过 Release 发布，不入库）
+*.apk
+*.exe
+*.a
+*.o
+*.so
+dist/player/
+dist/server/
+dist/android-app/
+dist/server-app/
+dist/udpxy-android/
+server/iptv-server
+server/iptv-server.exe
+server/iptv-server.exe~
+server/iptv-server-armv7
+server-app/app/src/main/assets/iptv-server
+*.bak
+.m3u.tmp
+~

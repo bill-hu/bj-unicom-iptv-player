@@ -1,0 +1,18 @@
+# Gradle / Android 构建目录（可重新生成，不入库）
+.gradle/
+build/
+**/build/
+**/.gradle/
+local.properties
+captures/
+
+# 本地诊断 / 截图
+.build/
+
+# IDE
+*.iml
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

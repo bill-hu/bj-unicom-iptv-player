@@ -1,0 +1,65 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 把当前 Git 版本烙进 APK，便于定位"电视上装的到底是哪版代码"。
+// 取短 commit hash + 是否有未提交改动(+dirty) + 编译时间。
+def gitHash = 'unknown'
+def gitDirty = ''
+def buildTime = new Date().format('yyyy-MM-dd HH:mm:ss')
+try {
+    def h = providers.exec { commandLine 'git', 'rev-parse', '--short=8', 'HEAD' }.standardOutput.asText.get().trim()
+    if (h) gitHash = h
+    def st = providers.exec { commandLine 'git', 'status', '--porcelain' }.standardOutput.asText.get().trim()
+    if (st) gitDirty = '-dirty'
+} catch (Exception ignored) { }
+def versionLabel = "${gitHash}${gitDirty} (${buildTime})"
+
+android {
+    namespace 'com.bjiptv.app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.bjiptv.app'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName versionLabel
+        buildConfigField 'String', 'GIT_VERSION', "\"${versionLabel}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    // 按 ABI 拆分，arm64/armeabi-v7a 包体积从 92MB 降到约 25MB
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a', 'x86', 'x86_64'
+            universalApk true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+}
+
+dependencies {
+    // 播放内核：Media3/ExoPlayer，标准 MediaCodec 硬解路径（芯片硬解，HDR/去隔行交给系统）
+    implementation 'androidx.media3:media3-exoplayer:1.7.1'
+    implementation 'androidx.media3:media3-ui:1.7.1'
+    // 音频软解扩展（可选，用户设置里开关）：手机芯片无 MP2/MPEG Layer II 硬解时，
+    // 用 FFmpeg 软解音频轨，视频仍走 MediaCodec 硬解。minSdk21，与乐视盒子 SDK22 兼容。
+    implementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.6.1+2'
+}

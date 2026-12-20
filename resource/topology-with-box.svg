@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5f6368"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" font-size="21" font-weight="bold" fill="#202124">方式二：机顶盒与服务器共存 —— 用旧路由器当交换机</text>
+  <text x="480" y="63" text-anchor="middle" font-size="13" fill="#5f6368">客厅机顶盒照常用，卧室/手机用服务器盒子看，两者互不干扰</text>
+
+  <!-- 光猫 -->
+  <rect x="30" y="215" width="175" height="105" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="117" y="247" text-anchor="middle" font-size="15" font-weight="bold" fill="#174ea6">联通光猫 / 路由器</text>
+  <text x="117" y="272" text-anchor="middle" font-size="12" fill="#3c4043">DHCP 分配 1–200</text>
+  <text x="117" y="295" text-anchor="middle" font-size="12" fill="#5f6368">设置几乎不用改</text>
+
+  <line x1="205" y1="267" x2="270" y2="267" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 旧路由器当交换机 -->
+  <rect x="280" y="200" width="185" height="135" rx="10" fill="#f3e8fd" stroke="#9334e6" stroke-width="2"/>
+  <text x="372" y="230" text-anchor="middle" font-size="15" font-weight="bold" fill="#7627bb">旧路由器（当交换机）</text>
+  <text x="372" y="254" text-anchor="middle" font-size="12" fill="#3c4043">华为 WS5200 等</text>
+  <text x="372" y="276" text-anchor="middle" font-size="12" fill="#3c4043">管理 IP：192.168.1.201</text>
+  <text x="372" y="296" text-anchor="middle" font-size="11" fill="#5f6368">仅接 LAN 口 · 关 WiFi</text>
+  <text x="372" y="314" text-anchor="middle" font-size="11" fill="#5f6368">LAN 网段改 192.168.1.x</text>
+  <text x="372" y="330" text-anchor="middle" font-size="11" fill="#5f6368">关 DHCP · 静态 IP</text>
+
+  <!-- 三分支 -->
+  <line x1="465" y1="230" x2="540" y2="230" stroke="#5f6368" stroke-width="2"/>
+  <line x1="540" y1="150" x2="540" y2="360" stroke="#5f6368" stroke-width="2"/>
+  <line x1="540" y1="150" x2="585" y2="150" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="540" y1="265" x2="585" y2="265" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="540" y1="360" x2="585" y2="360" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 机顶盒 -->
+  <rect x="595" y="118" width="235" height="64" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="712" y="143" text-anchor="middle" font-size="14" font-weight="bold" fill="#3c4043">联通机顶盒</text>
+  <text x="712" y="165" text-anchor="middle" font-size="13" fill="#174ea6">固定 IP：192.168.1.202</text>
+
+  <!-- 服务器盒子 -->
+  <rect x="595" y="233" width="235" height="64" rx="8" fill="#e6f4ea" stroke="#137333" stroke-width="1.5"/>
+  <text x="712" y="258" text-anchor="middle" font-size="14" font-weight="bold" fill="#3c4043">服务器盒子</text>
+  <text x="712" y="280" text-anchor="middle" font-size="13" fill="#137333">固定 IP：192.168.1.203</text>
+
+  <!-- 全屋播放 -->
+  <rect x="595" y="328" width="235" height="64" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="712" y="353" text-anchor="middle" font-size="14" font-weight="bold" fill="#3c4043">全屋播放端</text>
+  <text x="712" y="375" text-anchor="middle" font-size="12" fill="#5f6368">电视盒子 / 手机 / 网页</text>
+
+  <!-- 右侧结果 -->
+  <line x1="830" y1="150" x2="880" y2="150" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="885" y="120" width="70" height="60" rx="8" fill="#f1f3f4" stroke="#9aa0a6" stroke-width="1.5"/>
+  <text x="920" y="155" text-anchor="middle" font-size="12" fill="#3c4043">客厅电视</text>
+
+  <rect x="30" y="410" width="925" height="92" rx="8" fill="#f1f3f4"/>
+  <text x="50" y="434" font-size="13" fill="#3c4043">要点①：旧路由器 WAN 口不接、只接 LAN 口，关 WiFi、关 DHCP、LAN 网段改 192.168.1.x、静态 IP 201 —— 即当成交换机用。</text>
+  <text x="50" y="456" font-size="13" fill="#3c4043">要点②：机顶盒固定 202、服务器盒子固定 203；光猫 DHCP 只发 1–200，201 之后不分配，不会冲突。</text>
+  <text x="50" y="478" font-size="13" fill="#3c4043">要点③：若改用纯交换机，直接插三根网线即可，没有 201 这个管理 IP，其余不变。</text>
+</svg>

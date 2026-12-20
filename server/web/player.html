@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>播放 - 北京联通 IPTV</title>
+<style>
+:root{--bg:#0a0c10;--card:#161a21;--fg:#e8eaed;--muted:#9aa0ab;--line:#2c313c;--accent:#4f8cff;--danger:#e05a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.5}
+.top{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.back{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px;text-decoration:none}
+.back:hover{border-color:var(--accent)}
+.title{font-size:16px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:12px;padding:2px 8px;border-radius:4px;background:var(--card);color:var(--muted)}
+.stage{display:flex;justify-content:center;align-items:center;padding:20px;min-height:56vh;position:relative}
+.stage{width:100%;max-width:1200px;margin:0 auto}
+video{width:100%;max-width:1200px;background:#000;border-radius:8px;aspect-ratio:16/9;display:block}
+video.ratio43{aspect-ratio:4/3}
+video.ratio-fill{aspect-ratio:16/9;object-fit:fill}
+#bigplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;
+  background:rgba(79,140,255,.92);color:#fff;border:none;font-size:30px;line-height:72px;text-align:center;cursor:pointer;
+  z-index:5;box-shadow:0 4px 24px rgba(0,0,0,.5);display:none;padding:0}
+#bigplay.show{display:block}
+.info{max-width:1200px;margin:0 auto;padding:0 20px 30px}
+.err{background:rgba(224,90,90,.12);border:1px solid var(--danger);color:#ffb3b3;padding:10px 14px;border-radius:8px;font-size:13px;margin-top:12px;display:none}
+.row{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+button.ctl{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 16px;cursor:pointer;font-size:13px}
+button.ctl:hover{border-color:var(--accent)}
+.url{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--muted);word-break:break-all;background:var(--card);padding:8px 12px;border-radius:8px;flex:1;min-width:200px}
+.tips{color:var(--muted);font-size:12px;margin-top:16px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">← 频道列表</a>
+  <div class="title" id="title">加载中…</div>
+  <div class="tag" id="tag">--</div>
+</div>
+<div class="stage"><video id="video" controls autoplay playsinline muted></video><button id="bigplay" aria-label="点击播放">▶</button></div>
+<div class="info">
+  <div class="err" id="err"></div>
+  <div class="row">
+    <button class="ctl" id="reload">重新连接</button>
+    <button class="ctl" id="full">全屏</button>
+    <button class="ctl" id="ratio">比例: 自动</button>
+    <div class="url" id="url"></div>
+  </div>
+  <div class="tips" id="tips"></div>
+</div>
+<script src="mpegts.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const addr=params.get('addr')||'';
+const name=params.get('name')||'未命名频道';
+// 走 /raw/：保留 MP2 音频轨，网页也能出声。
+// 不能用 /rtp/——该端点服务端默认过滤音频（仅视频），浏览器播出来必然静音。
+// 实测（Chrome + mpegts.js 1.7.3）：/raw/ 的 MP2 能被识别为 mp3 轨正常解码出声、画面不黑屏。
+const streamPath='/raw/'+addr;
+const streamUrl=location.origin+streamPath; // Worker 内 fetch 必须用绝对 URL，相对路径会 Failed to parse URL
+$('title').textContent=name;
+$('url').textContent=streamUrl;
+$('tag').textContent=name.includes('4K')?'4K':(name.includes('1080i')?'1080i':(name.includes('1080p')?'1080p':'高清'));
+
+let player=null;
+function showErr(msg){const e=$('err');e.textContent=msg;e.style.display='block';}
+function play(){
+  if(player){try{player.destroy()}catch(e){}player=null;}
+  if(!addr){showErr('缺少频道地址参数');return;}
+  if(typeof mpegts==='undefined'){showErr('播放器库 mpegts.min.js 加载失败');return;}
+  try{
+    player=mpegts.createPlayer({type:'mpegts',isLive:true,url:streamUrl},
+      {enableWorker:true,lowLatencyMode:true,liveBufferDuration:2,autoCleanupSourceBuffer:true});
+    player.attachMediaElement($('video'));
+    let mi=null;
+    player.on(mpegts.Events.MEDIA_INFO,info=>{mi=info;console.log('[iptv] MEDIA_INFO',JSON.stringify(info));});
+    player.on(mpegts.Events.ERROR,(e)=>{
+      const d=e&&e.detail?JSON.stringify(e.detail):'';
+      const m=mi?JSON.stringify({v:mi.videoCodec,a:mi.audioCodec,hasV:mi.hasVideo,hasA:mi.hasAudio}):'未识别到轨道';
+      const msg='错误:'+(e&&e.type||'')+' '+d+' | 识别:'+m;
+      showErr(msg);console.error('[iptv] ERROR',e);
+    });
+    player.load();
+    // 移动端要求用户手势才能播放有声视频：先静音自动播，成功后再尝试解除静音；
+    // 若静音也被拦，则显示大播放按钮等用户点击（点击即视为用户手势）。
+    $('bigplay').classList.remove('show');
+    $('video').muted=true;
+    const p=player.play();
+    if(p&&p.then){
+      p.then(()=>{
+        $('bigplay').classList.remove('show');
+        $('err').style.display='none';
+        // 用户点过页面后解除静音（若有声音轨）
+        $('video').muted=false;
+      }).catch(()=>{
+        $('bigplay').classList.add('show');
+        showErr('点画面中间的 ▶ 按钮开始播放');
+      });
+    }
+  }catch(e){showErr('播放初始化失败：'+e.message);}
+}
+$('bigplay').onclick=()=>{
+  $('bigplay').classList.remove('show');
+  $('err').style.display='none';
+  $('video').muted=false;
+  if(player){const p=player.play();if(p&&p.catch)p.catch(e=>showErr('播放失败：'+e.message));}
+};
+$('video').addEventListener('click',()=>{
+  if($('video').paused){$('bigplay').classList.remove('show');if(player)player.play();}
+});
+$('reload').onclick=()=>{$('err').style.display='none';play();};
+$('full').onclick=()=>{const v=$('video');if(v.requestFullscreen)v.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();};
+// 宽高比：标清频道实际是 4:3（720x576 SAR 16:15），高清/4K 是 16:9。
+// 自动档按频道名判断；另可手动切换 4:3 / 16:9 / 拉伸填充。
+let ratioMode='auto'; // auto | 43 | 169 | fill
+function applyRatio(){
+  const v=$('video');
+  v.classList.remove('ratio43','ratio-fill');
+  let label;
+  if(ratioMode==='auto'){
+    const sd=name.includes('标清');
+    if(sd){v.classList.add('ratio43');label='自动(4:3)';}
+    else{label='自动(16:9)';}
+  }else if(ratioMode==='43'){v.classList.add('ratio43');label='4:3';}
+  else if(ratioMode==='169'){label='16:9';}
+  else{v.classList.add('ratio-fill');label='拉伸';}
+  $('ratio').textContent='比例: '+label;
+}
+$('ratio').onclick=()=>{
+  const order=['auto','43','169','fill'];
+  ratioMode=order[(order.indexOf(ratioMode)+1)%order.length];
+  applyRatio();
+};
+applyRatio();
+$('tips').innerHTML='说明：本页通过同源 HTTP 拉取组播流（Server 内置 udpxy 等价逻辑），走 /raw/ 端点保留音频轨，浏览器支持 MP2/MP3 音频。<br>'+
+ '若长时间黑屏，多因该频道组播在当前网络不可达——可先在能收组播的设备上用 VLC 打开 <b>'+streamUrl+'</b> 验证。<br>'+
+ '浏览器直接解码 MPEG-TS 依赖 MSE，建议 Chrome / Edge。';
+play();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 把当前 Git 版本烙进 APK，便于定位"盒子上装的到底是哪版代码"。
+def gitHash = 'unknown'
+def gitDirty = ''
+def buildTime = new Date().format('yyyy-MM-dd HH:mm:ss')
+try {
+    def h = providers.exec { commandLine 'git', 'rev-parse', '--short=8', 'HEAD' }.standardOutput.asText.get().trim()
+    if (h) gitHash = h
+    def st = providers.exec { commandLine 'git', 'status', '--porcelain' }.standardOutput.asText.get().trim()
+    if (st) gitDirty = '-dirty'
+} catch (Exception ignored) { }
+def versionLabel = "${gitHash}${gitDirty} (${buildTime})"
+
+android {
+    namespace 'com.bjiptv.server'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.bjiptv.server'
+        minSdk 21
+        targetSdk 28
+        versionCode 1
+        versionName versionLabel
+        buildConfigField 'String', 'GIT_VERSION', "\"${versionLabel}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+}

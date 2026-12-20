@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5f6368"/>
+    </marker>
+  </defs>
+  <rect width="960" height="500" fill="#ffffff"/>
+  <text x="480" y="40" text-anchor="middle" font-size="21" font-weight="bold" fill="#202124">方式一：不用机顶盒 —— 服务器盒子直接接原机顶盒的网线</text>
+  <text x="480" y="66" text-anchor="middle" font-size="13" fill="#5f6368">全屋设备都通过服务器盒子播放 IPTV，联通机顶盒可以收起来不用</text>
+
+  <!-- 光猫 -->
+  <rect x="40" y="200" width="230" height="130" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+  <text x="155" y="234" text-anchor="middle" font-size="16" font-weight="bold" fill="#174ea6">联通光猫 / 路由器</text>
+  <text x="155" y="262" text-anchor="middle" font-size="13" fill="#3c4043">DHCP 地址池限制到 1–200</text>
+  <text x="155" y="286" text-anchor="middle" font-size="13" fill="#3c4043">IPTV 口 → 原机顶盒网线</text>
+  <text x="155" y="310" text-anchor="middle" font-size="12" fill="#5f6368">无需改桥接、无需其他设置</text>
+
+  <!-- 网线 -->
+  <line x1="270" y1="265" x2="370" y2="265" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="320" y="252" text-anchor="middle" font-size="12" fill="#5f6368">原网线</text>
+
+  <!-- 服务器盒子 -->
+  <rect x="380" y="190" width="240" height="150" rx="10" fill="#e6f4ea" stroke="#137333" stroke-width="2"/>
+  <text x="500" y="224" text-anchor="middle" font-size="16" font-weight="bold" fill="#137333">服务器盒子（安卓）</text>
+  <text x="500" y="252" text-anchor="middle" font-size="14" fill="#3c4043">固定 IP：192.168.1.203</text>
+  <text x="500" y="278" text-anchor="middle" font-size="13" fill="#3c4043">跑 Go 服务，组播 → HTTP</text>
+  <text x="500" y="302" text-anchor="middle" font-size="12" fill="#5f6368">网页 :8080 / 播放器 :8088</text>
+  <text x="500" y="324" text-anchor="middle" font-size="12" fill="#5f6368">开机自启、可延时拉起</text>
+
+  <!-- 分支线 -->
+  <line x1="620" y1="265" x2="700" y2="265" stroke="#5f6368" stroke-width="2"/>
+  <line x1="700" y1="150" x2="700" y2="400" stroke="#5f6368" stroke-width="2"/>
+  <line x1="700" y1="150" x2="730" y2="150" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="700" y1="230" x2="730" y2="230" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="700" y1="310" x2="730" y2="310" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="700" y1="390" x2="730" y2="390" stroke="#5f6368" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 播放端 -->
+  <rect x="740" y="120" width="190" height="60" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="835" y="145" text-anchor="middle" font-size="14" font-weight="bold" fill="#3c4043">卧室电视 + 盒子</text>
+  <text x="835" y="167" text-anchor="middle" font-size="12" fill="#5f6368">安卓播放器 App</text>
+
+  <rect x="740" y="200" width="190" height="60" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="835" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#3c4043">客厅电视 + 盒子</text>
+  <text x="835" y="247" text-anchor="middle" font-size="12" fill="#5f6368">安卓播放器 App</text>
+
+  <rect x="740" y="280" width="190" height="60" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="835" y="305" text-anchor="middle" font-size="14" font-weight="bold" fill="#3c4043">手机 / 平板</text>
+  <text x="835" y="327" text-anchor="middle" font-size="12" fill="#5f6368">App 或网页播放器</text>
+
+  <rect x="740" y="360" width="190" height="60" rx="8" fill="#fef7e0" stroke="#f9ab00" stroke-width="1.5"/>
+  <text x="835" y="385" text-anchor="middle" font-size="14" font-weight="bold" fill="#3c4043">电脑浏览器</text>
+  <text x="835" y="407" text-anchor="middle" font-size="12" fill="#5f6368">访问服务器网页</text>
+
+  <rect x="40" y="420" width="890" height="58" rx="8" fill="#f1f3f4"/>
+  <text x="60" y="445" font-size="13" fill="#3c4043">要点：光猫 DHCP 只分配 1–200，把 202 留给机顶盒、203 留给服务器盒子（固定 IP）。</text>
+  <text x="60" y="466" font-size="13" fill="#3c4043">服务器盒子占用原机顶盒的网线位置，接上就能全屋观看；光猫设置几乎不用改。</text>
+</svg>
