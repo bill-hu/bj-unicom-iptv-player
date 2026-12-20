@@ -17,7 +17,7 @@
 本仓库 `bj-unicom-iptv-player` 同时托管在 Gitee 和 GitHub，发布脚本默认就往这两个仓库发：
 
 - **Gitee**：`gitee.com/bill_hu1971/bj-unicom-iptv-player`
-- **GitHub**：`github.com/<你的用户名>/bj-unicom-iptv-player`
+- **GitHub**：`github.com/bill-hu/bj-unicom-iptv-player`
 
 若仓库名或用户名不同，用环境变量 `GH_OWNER` / `GH_REPO` / `GT_OWNER` / `GT_REPO` 覆盖。
 

@@ -2,7 +2,7 @@
 
 把北京联通 IPTV 的组播信号转成 HTTP，让**卧室电视、客厅电视、手机、网页**都能看，光猫几乎不用改设置。
 
-包含编译好的**服务端**和**播放器**：一台安卓盒子跑服务端接收 IPTV，全屋设备在 App 或浏览器里观看。**不想自己编译的话，直接到 Releases 下载 APK 即可用**（[Gitee](https://gitee.com/bill_hu1971/bj-unicom-iptv-player/releases) · [GitHub](https://github.com/bill_hu1971/bj-unicom-iptv-player/releases)）。
+包含编译好的**服务端**和**播放器**：一台安卓盒子跑服务端接收 IPTV，全屋设备在 App 或浏览器里观看。**不想自己编译的话，直接到 Releases 下载 APK 即可用**（[Gitee](https://gitee.com/bill_hu1971/bj-unicom-iptv-player/releases) · [GitHub](https://github.com/bill-hu/bj-unicom-iptv-player/releases)）。
 
 > 节目源（m3u 频道列表）来自上游 [wuwentao/bj-unicom-iptv](https://github.com/wuwentao/bj-unicom-iptv)，本仓库复用其结果，在此之上做了服务端、播放器和组网方案。
 
@@ -12,7 +12,7 @@
 
 ## 下载哪个文件
 
-到 Releases 页面（[Gitee](https://gitee.com/bill_hu1971/bj-unicom-iptv-player/releases) / [GitHub](https://github.com/bill_hu1971/bj-unicom-iptv-player/releases)）下载，按装到哪台设备选：
+到 Releases 页面（[Gitee](https://gitee.com/bill_hu1971/bj-unicom-iptv-player/releases) / [GitHub](https://github.com/bill-hu/bj-unicom-iptv-player/releases)）下载，按装到哪台设备选：
 
 | 文件 | 装到哪 | 说明 |
 | --- | --- | --- |

@@ -6,7 +6,7 @@ set -euo pipefail
 # ---------- 需要你按实际情况修改的配置 ----------
 TAG="${TAG:-v1.0.0}"                       # 版本标签
 TITLE="${TITLE:-北京联通 IPTV 全屋播放方案 v1.0.0}"
-GH_OWNER="${GH_OWNER:-}"                   # GitHub 用户名，如 bill-hu1971
+GH_OWNER="${GH_OWNER:-bill-hu}"            # GitHub 用户名
 GH_REPO="${GH_REPO:-bj-unicom-iptv-player}"       # GitHub 仓库名
 GT_OWNER="${GT_OWNER:-bill_hu1971}"              # Gitee 用户名
 GT_REPO="${GT_REPO:-bj-unicom-iptv-player}"      # Gitee 仓库名
